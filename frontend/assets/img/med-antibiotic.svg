@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-label="Antibiotic capsules and blister strip">
+ <defs>
+  <linearGradient id="ab-bg" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#e5f4d7"/>
+   <stop offset="1" stop-color="#f8fbf3"/>
+  </linearGradient>
+  <linearGradient id="ab-white" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffffff"/>
+   <stop offset="1" stop-color="#eaf4e0"/>
+  </linearGradient>
+  <linearGradient id="ab-green" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#c4e5a6"/>
+   <stop offset="1" stop-color="#9ccf78"/>
+  </linearGradient>
+  <filter id="ab-sh" x="-30%" y="-40%" width="160%" height="200%">
+   <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#5c8542" flood-opacity=".24"/>
+  </filter>
+  <filter id="ab-sh2" x="-50%" y="-50%" width="200%" height="200%">
+   <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5c8542" flood-opacity=".2"/>
+  </filter>
+ </defs>
+
+ <rect width="300" height="200" fill="url(#ab-bg)"/>
+
+ <g filter="url(#ab-sh)">
+  <g transform="translate(118 78) rotate(-24)">
+   <path d="M-52-19h33v38h-33a19 19 0 0 1 0-38z" fill="url(#ab-green)" stroke="#84b763" stroke-width="2"/>
+   <path d="M-19-19h52a19 19 0 0 1 0 38h-52z" fill="url(#ab-white)" stroke="#b6d3a0" stroke-width="2"/>
+   <path d="M-19-19v38" stroke="#a7c98d" stroke-width="2"/>
+   <path d="M-42-9h20" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+   <path d="M4-9h22" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  </g>
+
+  <g transform="translate(180 124) rotate(-24)">
+   <path d="M-46-16h29v32h-29a16 16 0 0 1 0-32z" fill="url(#ab-green)" stroke="#84b763" stroke-width="1.8"/>
+   <path d="M-17-16h46a16 16 0 0 1 0 32h-46z" fill="url(#ab-white)" stroke="#b6d3a0" stroke-width="1.8"/>
+   <path d="M-17-16v32" stroke="#a7c98d" stroke-width="1.8"/>
+   <path d="M-38-7h17" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+  </g>
+ </g>
+
+ <g filter="url(#ab-sh2)">
+  <rect x="166" y="42" width="98" height="34" rx="9" fill="#ffffff" stroke="#cfe3bd" stroke-width="1.6" transform="rotate(-8 215 59)"/>
+  <g transform="rotate(-8 215 59)" fill="#f2f8eb" stroke="#d3e5c2" stroke-width="1.4">
+   <circle cx="188" cy="59" r="7"/>
+   <circle cx="212" cy="59" r="7"/>
+   <circle cx="236" cy="59" r="7"/>
+  </g>
+  <circle cx="66" cy="56" r="15" fill="url(#ab-white)" stroke="#c4dbaf" stroke-width="1.6"/>
+  <path d="M57 56h18" stroke="#d5e6c5" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="92" cy="154" r="11" fill="url(#ab-white)" stroke="#c4dbaf" stroke-width="1.5"/>
+  <circle cx="232" cy="164" r="10" fill="url(#ab-white)" stroke="#c4dbaf" stroke-width="1.5"/>
+ </g>
+</svg>

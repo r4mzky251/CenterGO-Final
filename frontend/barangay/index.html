@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barangay Health Station &mdash; Center GO</title>
+  <meta name="description" content="Live medicine stock and health announcements for one barangay health station in Daet.">
+  <link rel="icon" href="../assets/img/logo-center-go.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../medicines/medicines.css?v=fonts2">
+  <link rel="stylesheet" href="barangay.css?v=fonts2">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 20 20">
+      <path d="M9.999 15.437 9.064 14.485l3.834-3.825H4.562V9.34h8.336L9.064 5.506 9.999 4.563 15.436 10l-5.437 5.437Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 16 16">
+      <path d="M3 6.881 3.876 6l3.517 3.61.607.567.607-.567L12.133 6 13 6.881 8 12 3 6.881Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/>
+      <path d="M4 8.5 12 13l8-4.5M12 13v7"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/>
+      <circle cx="12" cy="10" r="2.6"/>
+    </symbol>
+  </svg>
+
+  <header class="navbar" id="navbar">
+    <a href="../" class="nav-logo" aria-label="Center GO home">
+      <img class="nav-logo-mark" src="../assets/img/logo-center-go.svg" width="26" height="28" alt="">
+      <span class="nav-logo-text">Center GO</span>
+    </a>
+
+    <nav class="nav-menu" id="nav-menu" aria-label="Main">
+      <a href="../" class="nav-link">Home</a>
+      <div class="nav-item has-dropdown">
+        <button type="button" class="nav-link nav-trigger" data-menu="industries" aria-expanded="false">
+          Services <svg class="icon icon-16 nav-chevron"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mobile-sub">
+          <a href="../#care-programme" class="mobile-sub-link">BP screening</a>
+          <a href="../#care-programme" class="mobile-sub-link">Deworming</a>
+          <a href="../#care-programme" class="mobile-sub-link">Flu shots</a>
+          <a href="../#care-programme" class="mobile-sub-link">Dengue 4S</a>
+          <a href="../#care-programme" class="mobile-sub-link">Prenatal check-ups</a>
+          <a href="../#care-programme" class="mobile-sub-link">Medicine pickup</a>
+          <a href="../#care-programme" class="mobile-sub-link">Rabies clinic</a>
+          <a href="../#care-programme" class="mobile-sub-link">Nutrition feeding</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <button type="button" class="nav-link nav-trigger" data-menu="resources" aria-expanded="false">
+          Medicine <svg class="icon icon-16 nav-chevron"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mobile-sub">
+          <a href="../medicines/" class="mobile-sub-link">See all medicines</a>
+          <a href="../medicines/?category=Analgesic" class="mobile-sub-link">Pain &amp; fever</a>
+          <a href="../medicines/?category=Antihypertensive" class="mobile-sub-link">Blood pressure</a>
+          <a href="../medicines/?category=Antibiotic" class="mobile-sub-link">Antibiotics</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <button type="button" class="nav-link nav-trigger" data-menu="emergency" aria-expanded="false">
+          Contacts <svg class="icon icon-16 nav-chevron"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mobile-sub">
+          <a href="tel:911" class="mobile-sub-link">National emergency &mdash; 911</a>
+          <a href="tel:+639175550104" class="mobile-sub-link">LGU &mdash; 0917 555 0104</a>
+          <a href="tel:+639175550105" class="mobile-sub-link">PNP &mdash; 0917 555 0105</a>
+          <a href="tel:+639175550106" class="mobile-sub-link">BFP &mdash; 0917 555 0106</a>
+          <a href="tel:+639175550107" class="mobile-sub-link">DRRM &mdash; 0917 555 0107</a>
+          <a href="tel:+639175550201" class="mobile-sub-link">Alawihao &mdash; 0917 555 0201</a>
+          <a href="tel:+639175550202" class="mobile-sub-link">Awitan &mdash; 0917 555 0202</a>
+          <a href="tel:+639175550203" class="mobile-sub-link">Bagasbas &mdash; 0917 555 0203</a>
+          <a href="tel:+639175550204" class="mobile-sub-link">Barangay I &mdash; 0917 555 0204</a>
+          <a href="tel:+639175550205" class="mobile-sub-link">Barangay II &mdash; 0917 555 0205</a>
+          <a href="tel:+639175550206" class="mobile-sub-link">Barangay III &mdash; 0917 555 0206</a>
+          <a href="tel:+639175550207" class="mobile-sub-link">Barangay IV &mdash; 0917 555 0207</a>
+          <a href="tel:+639175550208" class="mobile-sub-link">Barangay V &mdash; 0917 555 0208</a>
+          <a href="tel:+639175550209" class="mobile-sub-link">Barangay VI &mdash; 0917 555 0209</a>
+          <a href="tel:+639175550210" class="mobile-sub-link">Barangay VII &mdash; 0917 555 0210</a>
+          <a href="tel:+639175550211" class="mobile-sub-link">Barangay VIII &mdash; 0917 555 0211</a>
+          <a href="tel:+639175550212" class="mobile-sub-link">Bibirao &mdash; 0917 555 0212</a>
+          <a href="../#hotlines" class="mobile-sub-link">See all 25 barangay hotlines</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <button type="button" class="nav-link nav-trigger" data-menu="partners" aria-expanded="false">
+          Barangay <svg class="icon icon-16 nav-chevron"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mobile-sub">
+          <a href="../#trusted" class="mobile-sub-link">All 25 barangay maps</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="lang-toggle" role="group" aria-label="Language / Wika">
+      <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+      <button type="button" class="lang-btn" data-lang="fil" aria-pressed="false" aria-label="Filipino" title="Filipino">FIL</button>
+    </div>
+
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="nav-panel" id="panel-industries" data-panel="industries" aria-hidden="true">
+    <div class="nav-panel-inner">
+      <div class="nav-panel-label">Services</div>
+      <div class="nav-panel-links is-cards is-dense">
+        <a href="../#care-programme" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-peach">
+            <img src="../assets/img/nav/bp-screening.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Screening</span>
+          <span class="nav-card-title">BP screening</span>
+        </a>
+        <a href="../#care-programme" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-mint">
+            <img src="../assets/img/services/disease-control.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Prevention</span>
+          <span class="nav-card-title">Deworming</span>
+        </a>
+        <a href="../#care-programme" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-sky">
+            <img src="../assets/img/nav/flu-shots.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Immunization</span>
+          <span class="nav-card-title">Flu shots</span>
+        </a>
+        <a href="../#care-programme" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-lilac">
+            <img src="../assets/img/nav/mosquito-net.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Vector control</span>
+          <span class="nav-card-title">Dengue 4S</span>
+        </a>
+        <a href="../#care-programme" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-peach">
+            <img src="../assets/img/nav/prenatal-consult.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Maternal care</span>
+          <span class="nav-card-title">Prenatal check-ups</span>
+        </a>
+        <a href="../#care-programme" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-lilac">
+            <img src="../assets/img/nav/medicine-pickup.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Medicines</span>
+          <span class="nav-card-title">Medicine pickup</span>
+        </a>
+        <a href="../#care-programme" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-mint">
+            <img src="../assets/img/nav/dog-vaccination.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Vaccines</span>
+          <span class="nav-card-title">Rabies clinic</span>
+        </a>
+        <a href="../#care-programme" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-sky">
+            <img src="../assets/img/nav/nutrition.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Nutrition</span>
+          <span class="nav-card-title">Nutrition feeding</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-panel" id="panel-resources" data-panel="resources" aria-hidden="true">
+    <div class="nav-panel-inner">
+      <div class="nav-panel-label">Medicine</div>
+      <div class="nav-panel-links is-cards">
+        <a href="../medicines/?category=Analgesic" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-lilac">
+            <img src="../assets/img/med-analgesic.svg" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Analgesic</span>
+          <span class="nav-card-title">Pain &amp; fever</span>
+        </a>
+        <a href="../medicines/?category=Antihypertensive" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-peach">
+            <img src="../assets/img/med-hypertension.svg" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Heart &amp; BP</span>
+          <span class="nav-card-title">Blood pressure</span>
+        </a>
+        <a href="../medicines/?category=Antibiotic" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb is-mint">
+            <img src="../assets/img/med-antibiotic.svg" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Prescription</span>
+          <span class="nav-card-title">Antibiotics</span>
+        </a>
+        <a href="../medicines/" class="nav-card is-med is-see-all" data-cursor="open">
+          <span class="nav-card-arrow"><svg class="icon icon-20"><use href="#i-arrow"/></svg></span>
+          <span class="nav-card-title">See all medicines</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-panel" id="panel-emergency" data-panel="emergency" aria-hidden="true">
+    <div class="nav-panel-inner">
+      <div class="nav-panel-label">Contacts</div>
+      <div class="nav-panel-links is-cards is-five">
+        <a href="tel:911" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">National emergency</span>
+          <span class="nav-card-title is-phone">911</span>
+        </a>
+        <a href="tel:+639175550104" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">LGU</span>
+          <span class="nav-card-title is-phone">0917 555 0104</span>
+        </a>
+        <a href="tel:+639175550105" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">PNP</span>
+          <span class="nav-card-title is-phone">0917 555 0105</span>
+        </a>
+        <a href="tel:+639175550106" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">BFP</span>
+          <span class="nav-card-title is-phone">0917 555 0106</span>
+        </a>
+        <a href="tel:+639175550107" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">DRRM</span>
+          <span class="nav-card-title is-phone">0917 555 0107</span>
+        </a>
+      </div>
+
+      <div class="nav-panel-label">Barangay hotlines</div>
+      <div class="nav-panel-links is-cards">
+        <a href="tel:+639175550201" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">Alawihao</span>
+          <span class="nav-card-title is-phone">0917 555 0201</span>
+        </a>
+        <a href="tel:+639175550202" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">Awitan</span>
+          <span class="nav-card-title is-phone">0917 555 0202</span>
+        </a>
+        <a href="tel:+639175550203" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">Bagasbas</span>
+          <span class="nav-card-title is-phone">0917 555 0203</span>
+        </a>
+        <a href="tel:+639175550204" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">Barangay I</span>
+          <span class="nav-card-title is-phone">0917 555 0204</span>
+        </a>
+        <a href="tel:+639175550205" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">Barangay II</span>
+          <span class="nav-card-title is-phone">0917 555 0205</span>
+        </a>
+        <a href="tel:+639175550206" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">Barangay III</span>
+          <span class="nav-card-title is-phone">0917 555 0206</span>
+        </a>
+        <a href="tel:+639175550207" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">Barangay IV</span>
+          <span class="nav-card-title is-phone">0917 555 0207</span>
+        </a>
+        <a href="tel:+639175550208" class="nav-card is-med is-plain" data-cursor="open">
+          <span class="nav-card-eyebrow">Barangay V</span>
+          <span class="nav-card-title is-phone">0917 555 0208</span>
+        </a>
+        <a href="../#hotlines" class="nav-card is-med is-see-all is-wide" data-cursor="open">
+          <span class="nav-card-arrow"><svg class="icon icon-20"><use href="#i-arrow"/></svg></span>
+          <span class="nav-card-title">See all 25 barangay hotlines</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-panel" id="panel-partners" data-panel="partners" aria-hidden="true">
+    <div class="nav-panel-inner">
+      <div class="nav-panel-label">Barangay</div>
+      <div class="nav-panel-links is-cards is-partners">
+        <a href="?barangay=alawihao" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/01-alawihao.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Alawihao</span>
+        </a>
+        <a href="?barangay=awitan" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/02-awitan.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Awitan</span>
+        </a>
+        <a href="?barangay=bagasbas" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/03-bagasbas.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Bagasbas</span>
+        </a>
+        <a href="?barangay=barangay-i" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/04-barangay-i.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Barangay I</span>
+        </a>
+        <a href="?barangay=barangay-ii" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/05-barangay-ii.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Barangay II</span>
+        </a>
+        <a href="?barangay=barangay-iii" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/06-barangay-iii.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Barangay III</span>
+        </a>
+        <a href="?barangay=barangay-iv" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/07-barangay-iv.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Barangay IV</span>
+        </a>
+        <a href="?barangay=barangay-v" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/08-barangay-v.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Barangay V</span>
+        </a>
+        <a href="?barangay=barangay-vi" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/09-barangay-vi.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Barangay VI</span>
+        </a>
+        <a href="?barangay=barangay-vii" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/10-barangay-vii.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Barangay VII</span>
+        </a>
+        <a href="?barangay=barangay-viii" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/11-barangay-viii.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Barangay VIII</span>
+        </a>
+        <a href="?barangay=bibirao" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/12-bibirao.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Bibirao</span>
+        </a>
+        <a href="?barangay=borabod" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/13-borabod.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Borabod</span>
+        </a>
+        <a href="?barangay=calasgasan" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/14-calasgasan.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Calasgasan</span>
+        </a>
+        <a href="?barangay=camambugan" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/15-camambugan.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Camambugan</span>
+        </a>
+        <a href="?barangay=cobangbang" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/16-cobangbang.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Cobangbang</span>
+        </a>
+        <a href="?barangay=dogongan" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/17-dogongan.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Dogongan</span>
+        </a>
+        <a href="?barangay=gahonon" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/18-gahonon.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Gahonon</span>
+        </a>
+        <a href="?barangay=gubat" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/19-gubat.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Gubat</span>
+        </a>
+        <a href="?barangay=lag-on" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/20-lag-on.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Lag-on</span>
+        </a>
+        <a href="?barangay=magang" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/21-magang.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Magang</span>
+        </a>
+        <a href="?barangay=mambalite" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/22-mambalite.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Mambalite</span>
+        </a>
+        <a href="?barangay=mancruz" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/23-mancruz.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Mancruz</span>
+        </a>
+        <a href="?barangay=pamorangon" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/24-pamorangon.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">Pamorangon</span>
+        </a>
+        <a href="?barangay=san-isidro" class="nav-card is-med" data-cursor="open">
+          <span class="nav-card-thumb">
+            <img src="../assets/img/barangays/25-san-isidro.webp" alt="" loading="lazy">
+          </span>
+          <span class="nav-card-eyebrow">Barangay</span>
+          <span class="nav-card-title">San Isidro</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="shell page">
+    <div class="station-switch">
+      <p class="station-switch-copy">
+        <span class="station-switch-label">Viewing station</span>
+        <strong id="switchCurrent">Loading station&hellip;</strong>
+      </p>
+      <label class="station-switch-pick">
+        <span class="station-switch-label">Switch barangay</span>
+        <select id="stationSwitch" aria-label="Switch to another barangay station" disabled>
+          <option value="">Loading stations&hellip;</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="hero" aria-labelledby="stationHeading">
+      <img class="hero-bg" id="stationMap" src="../assets/img/barangays/01-alawihao.webp" alt="Satellite map of the barangay">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Barangay Health Station &middot; Daet</p>
+          <h1 id="stationHeading"><span id="stationName">Loading station&hellip;</span></h1>
+          <p class="hero-note">
+            Medicines counted at this station only, straight from MySQL. Last updated
+            <span id="updated">&mdash;</span>.
+          </p>
+        </div>
+
+        <div class="hero-stats">
+          <div class="chip is-blue">
+            <svg class="chip-icon" aria-hidden="true"><use href="#i-box"/></svg>
+            <div>
+              <span class="chip-label">Medicines on this shelf</span>
+              <span class="chip-value" id="heroHeld">&mdash;</span>
+            </div>
+          </div>
+          <div class="chip is-sand">
+            <svg class="chip-icon" aria-hidden="true"><use href="#i-box"/></svg>
+            <div>
+              <span class="chip-label">Units on hand</span>
+              <span class="chip-value" id="heroUnits">&mdash;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p class="kicker">This station</p>
+      <div class="intro-copy">
+        <h2 id="stationTitle">One barangay, one live shelf.</h2>
+        <p id="stationBlurb">
+          This page shows only the medicines recorded at this barangay&rsquo;s health
+          station, together with its own health announcements and notices shared by all
+          25 stations.
+        </p>
+      </div>
+    </section>
+
+    <section class="numbers" aria-label="Station summary">
+      <p class="kicker">By the numbers</p>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="inventory" aria-labelledby="inventoryTitle">
+      <div class="inventory-head">
+        <h2 id="inventoryTitle">Medicine on this shelf</h2>
+        <p class="inventory-note" id="count" aria-live="polite"></p>
+      </div>
+
+      <div class="controls" aria-label="Filter the list">
+        <label class="search">
+          <span class="sr-only">Search this station&rsquo;s medicines</span>
+          <input id="search" type="search" placeholder="Search by name, code or category" autocomplete="off">
+        </label>
+        <label class="select">
+          <span class="sr-only">Filter by category</span>
+          <select id="category">
+            <option value="">All categories</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-card">
+        <div class="table-head" aria-hidden="true">
+          <span>Medicine</span>
+          <span>Category</span>
+          <span>Stock</span>
+          <span>Status</span>
+          <span>Expiry</span>
+        </div>
+        <ul class="list" id="list"></ul>
+        <p class="empty" id="empty" hidden>No medicines match that filter.</p>
+        <p class="error" id="error" hidden>The medicine list could not be loaded right now. Please try again later.</p>
+      </div>
+
+      <p class="availability-note" id="availability" hidden></p>
+    </section>
+
+    <section class="announcements" id="announcements" aria-labelledby="announcementsTitle">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Bulletin</p>
+          <h2 id="announcementsTitle">Health announcements</h2>
+        </div>
+        <p class="section-note" id="announcementNote">
+          Notices for this barangay plus announcements shared by all 25 stations.
+        </p>
+      </div>
+      <div class="bulletin-grid" id="announcementList"></div>
+      <p class="bulletin-empty" id="announcementEmpty" hidden>No announcements for this station yet.</p>
+    </section>
+
+    <section class="steps">
+      <p class="kicker">How to claim</p>
+      <h2 class="steps-title">Three steps at the station.</h2>
+      <ol class="step-list">
+        <li class="step">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h3>Check this shelf</h3>
+            <p>Only the lines held by this station are listed. A count is units on the shelf, not a reservation.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h3>Visit the station</h3>
+            <p>The health station is open Monday to Friday, 8:00 AM to 5:00 PM, and on immunization days.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h3>Claim with your barangay ID</h3>
+            <p>Bring your barangay ID or a prescription. Maintenance medicines are released on the first and third Monday of the month.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="cta">
+      <div class="cta-copy">
+        <h2>Looking at another barangay?</h2>
+        <p>Every one of Daet&rsquo;s 25 health stations has its own shelf. Pick another to see what it holds.</p>
+      </div>
+      <a class="cta-btn" href="../#trusted">
+        All 25 barangays
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footnote">
+    <div class="shell">
+      <p>Center GO &middot; Barangay health station shelf and bulletin. Counts refresh with every console release.</p>
+      <p><a href="../">Back to Center GO</a> &middot; <a href="../medicines/">All medicines</a></p>
+    </div>
+  </footer>
+
+  <script src="../medicines/nav.js"></script>
+  <script src="barangay.js"></script>
+  <script src="../js/filipino.js?v=fil2"></script>
+  <script src="../js/language.js?v=fil2"></script>
+</body>
+</html>

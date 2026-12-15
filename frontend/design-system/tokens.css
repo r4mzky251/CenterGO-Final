@@ -1,0 +1,69 @@
+:root {
+
+  --rvh-text: #101010;
+  --rvh-text-64: rgba(16, 16, 16, 0.64);
+  --rvh-text-40: rgba(16, 16, 16, 0.4);
+  --rvh-page: #ffffff;
+  --rvh-surface: #f2f2f2;
+  --rvh-card: #eeeeee;
+  --rvh-blue: #218aff;
+  --rvh-blue-hover: #469bfa;
+  --rvh-blue-soft: #ebf4ff;
+  --rvh-on-dark: #f2f2f2;
+  --rvh-on-dark-64: rgba(255, 255, 255, 0.64);
+  --rvh-dark-panel: #111111;
+  --rvh-wellvia: #fb9e79;
+  --rvh-graymatter: #218aff;
+
+  --rvh-font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --rvh-font-display: "Fraunces", Georgia, serif;
+  --rvh-font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --rvh-fs-display: 70px;
+  --rvh-fs-brand: 64px;
+  --rvh-fs-card-title: 40px;
+  --rvh-fs-eyebrow: 32px;
+  --rvh-fs-step: 28px;
+  --rvh-fs-faq: 20px;
+  --rvh-fs-body: 16px;
+  --rvh-fs-small: 14px;
+  --rvh-lh-display: 1.1;
+  --rvh-tracking-display: -2px;
+
+  --rvh-space-1: 4px;
+  --rvh-space-2: 8px;
+  --rvh-space-3: 12px;
+  --rvh-space-4: 16px;
+  --rvh-space-5: 24px;
+  --rvh-space-6: 32px;
+  --rvh-space-7: 40px;
+  --rvh-space-8: 60px;
+  --rvh-space-9: 80px;
+  --rvh-space-section: 112px;
+  --rvh-gutter: 20px;
+
+  --rvh-radius-sm: 8px;
+  --rvh-radius-md: 16px;
+  --rvh-radius-lg: 24px;
+  --rvh-radius-xl: 40px;
+  --rvh-radius-pill: 100px;
+
+  --rvh-shadow-float: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --rvh-shadow-card: 0 8px 30px rgba(0, 0, 0, 0.1);
+
+  --rvh-container: 1200px;
+  --rvh-nav-width: 996px;
+  --rvh-nav-height: 56px;
+  --rvh-nav-top: 24px;
+  --rvh-hero-max: 1000px;
+  --rvh-service-card: 500px;
+  --rvh-brand-list: 371px;
+  --rvh-brand-item: 100px;
+  --rvh-founder-card: 320px;
+  --rvh-founder-card-min: 415px;
+  --rvh-faq-list: 660px;
+
+  --rvh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rvh-duration-fast: 300ms;
+  --rvh-duration-base: 450ms;
+  --rvh-duration-slow: 800ms;
+}

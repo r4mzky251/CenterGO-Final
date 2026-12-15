@@ -1,0 +1,17 @@
+# Local database credentials (never commit private passwords to public remotes)
+database/app.ini
+database/root.ini
+database/credentials.txt
+
+# Compiled Java bytecode & temporary test output
+backend/out/
+backend/test-out/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/
+.idea/

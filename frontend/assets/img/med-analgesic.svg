@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-label="Blister pack of pain and fever tablets">
+ <defs>
+  <linearGradient id="ag-bg" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#e8dcf6"/>
+   <stop offset="1" stop-color="#f8f3fd"/>
+  </linearGradient>
+  <linearGradient id="ag-foil" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#ffffff"/>
+   <stop offset=".55" stop-color="#f4effb"/>
+   <stop offset="1" stop-color="#e1d6f0"/>
+  </linearGradient>
+  <linearGradient id="ag-tab" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffffff"/>
+   <stop offset="1" stop-color="#e2d8f2"/>
+  </linearGradient>
+  <filter id="ag-sh" x="-30%" y="-30%" width="160%" height="170%">
+   <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#6b4f96" flood-opacity=".2"/>
+  </filter>
+  <filter id="ag-sh2" x="-60%" y="-60%" width="220%" height="220%">
+   <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#6b4f96" flood-opacity=".22"/>
+  </filter>
+ </defs>
+
+ <rect width="300" height="200" fill="url(#ag-bg)"/>
+
+ <g transform="rotate(-9 150 100)" filter="url(#ag-sh)">
+  <rect x="60" y="48" width="180" height="108" rx="16" fill="url(#ag-foil)" stroke="#d7cbe9" stroke-width="2"/>
+  <path d="M120 58v88M180 58v88" stroke="#e6ddf3" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/>
+
+  <g stroke="#dbd0ee" stroke-width="1.6">
+   <ellipse cx="90" cy="76" rx="20" ry="16" fill="#f8f4fd"/>
+   <ellipse cx="150" cy="76" rx="20" ry="16" fill="#f8f4fd"/>
+   <ellipse cx="210" cy="76" rx="20" ry="16" fill="#f8f4fd"/>
+   <ellipse cx="90" cy="128" rx="20" ry="16" fill="#f8f4fd"/>
+   <ellipse cx="150" cy="128" rx="20" ry="16" fill="#f8f4fd"/>
+   <ellipse cx="210" cy="128" rx="20" ry="16" fill="#f8f4fd"/>
+  </g>
+
+  <g fill="url(#ag-tab)" stroke="#cbbde4" stroke-width="1.5">
+   <circle cx="90" cy="76" r="11"/>
+   <circle cx="150" cy="76" r="11"/>
+   <circle cx="210" cy="76" r="11"/>
+   <circle cx="90" cy="128" r="11"/>
+   <circle cx="150" cy="128" r="11"/>
+   <circle cx="210" cy="128" r="11"/>
+  </g>
+  <g stroke="#d5c8eb" stroke-width="1.7" stroke-linecap="round">
+   <path d="M83 76h14M143 76h14M203 76h14"/>
+   <path d="M83 128h14M143 128h14M203 128h14"/>
+  </g>
+  <path d="M70 58h40" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+ </g>
+
+ <g filter="url(#ag-sh2)">
+  <circle cx="66" cy="164" r="15" fill="url(#ag-tab)" stroke="#cbbde4" stroke-width="1.6"/>
+  <path d="M57 164h18" stroke="#d5c8eb" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="238" cy="156" r="12" fill="url(#ag-tab)" stroke="#cbbde4" stroke-width="1.6"/>
+  <path d="M231 156h14" stroke="#d5c8eb" stroke-width="1.8" stroke-linecap="round"/>
+ </g>
+</svg>

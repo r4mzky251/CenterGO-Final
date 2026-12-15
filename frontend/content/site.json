@@ -1,0 +1,449 @@
+{
+  "_readme": "Every word the page shows for the hero, the Services menu, the What We Do rail, the founder quotes, the FAQ and the officials is written here. js/content.js loads this file at start-up and swaps it into index.html; the markup inside index.html is only the fallback used when the file cannot be read. Edit the strings below, reload the page, done — no HTML, no rebuild.",
+  "cta": {
+    "label": "Medicine"
+  },
+  "hero": {
+    "title": {
+      "lead": "Where",
+      "accent": "Barangay Services",
+      "tail": "Come to You Faster and Smarter"
+    },
+    "stat": {
+      "number": "98%",
+      "label": "Child immunization coverage",
+      "note": "Across the 25 barangays of Daet"
+    },
+    "aside": "Free check-ups. Prenatal care. Vaccines for children. Medicines delivered to your purok.",
+    "partnersLabel": "Linked with",
+    "partners": [
+      {
+        "icon": "i-pnp",
+        "name": "PNP"
+      },
+      {
+        "icon": "i-bfp",
+        "name": "BFP"
+      },
+      {
+        "icon": "i-lgu",
+        "name": "LGU Camarines Norte"
+      },
+      {
+        "icon": "i-dswd",
+        "name": "DSWD"
+      }
+    ]
+  },
+  "navServices": {
+    "label": "Services",
+    "items": [
+      {
+        "label": "BP screening",
+        "eyebrow": "Screening",
+        "image": "assets/img/nav/bp-screening.webp",
+        "tint": "is-peach",
+        "href": "#care-programme"
+      },
+      {
+        "label": "Deworming",
+        "eyebrow": "Prevention",
+        "image": "assets/img/services/disease-control.webp",
+        "tint": "is-mint",
+        "href": "#care-programme"
+      },
+      {
+        "label": "Flu shots",
+        "eyebrow": "Immunization",
+        "image": "assets/img/nav/flu-shots.webp",
+        "tint": "is-sky",
+        "href": "#care-programme"
+      },
+      {
+        "label": "Dengue 4S",
+        "eyebrow": "Vector control",
+        "image": "assets/img/nav/mosquito-net.webp",
+        "tint": "is-lilac",
+        "href": "#care-programme"
+      },
+      {
+        "label": "Prenatal check-ups",
+        "eyebrow": "Maternal care",
+        "image": "assets/img/nav/prenatal-consult.webp",
+        "tint": "is-peach",
+        "href": "#care-programme"
+      },
+      {
+        "label": "Medicine pickup",
+        "eyebrow": "Medicines",
+        "image": "assets/img/nav/medicine-pickup.webp",
+        "tint": "is-lilac",
+        "href": "#care-programme"
+      },
+      {
+        "label": "Rabies clinic",
+        "eyebrow": "Vaccines",
+        "image": "assets/img/nav/dog-vaccination.webp",
+        "tint": "is-mint",
+        "href": "#care-programme"
+      },
+      {
+        "label": "Nutrition feeding",
+        "eyebrow": "Nutrition",
+        "image": "assets/img/nav/nutrition.webp",
+        "tint": "is-sky",
+        "href": "#care-programme"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "What We Do",
+    "items": [
+      {
+        "icon": "i-maternal",
+        "photo": "assets/img/services/maternal.webp",
+        "title": "Maternal and child health",
+        "tags": [
+          "Prenatal",
+          "Postnatal",
+          "Safe delivery",
+          "Infant growth"
+        ],
+        "body": "Prenatal and postnatal check-ups, safe delivery assistance, and growth monitoring for infants, with risk factors documented and referred early."
+      },
+      {
+        "icon": "i-vaccine",
+        "photo": "assets/img/services/immunization.webp",
+        "title": "Immunization programs",
+        "tags": [
+          "Babies",
+          "Children",
+          "Pregnant women"
+        ],
+        "body": "Scheduled vaccines for babies, children and pregnant women, given on immunization days with barangay health workers mobilising families to come in."
+      },
+      {
+        "icon": "i-opd",
+        "photo": "assets/img/services/consultations.webp",
+        "title": "General consultations",
+        "tags": [
+          "First aid",
+          "Blood pressure",
+          "Common illnesses"
+        ],
+        "body": "First aid treatment, blood pressure checks, and diagnosis or management of common illnesses, with walk-ins seen during clinic hours."
+      },
+      {
+        "icon": "i-family",
+        "photo": "assets/img/services/family-planning.webp",
+        "title": "Family planning",
+        "tags": [
+          "Contraceptives",
+          "Counselling",
+          "Reproductive health"
+        ],
+        "body": "Contraceptives distributed free of charge, with guidance on reproductive health and informed choice across every method."
+      },
+      {
+        "icon": "i-disease",
+        "photo": "assets/img/nav/child-checkup.webp",
+        "title": "Disease control and screening",
+        "tags": [
+          "TB screening",
+          "TB treatment",
+          "Contact tracing"
+        ],
+        "body": "Tuberculosis screening and treatment, monitoring of communicable diseases, and contact tracing so outbreaks are contained early."
+      },
+      {
+        "icon": "i-feeding",
+        "photo": "assets/img/services/feeding.webp",
+        "title": "Supplemental feeding",
+        "tags": [
+          "Malnourished children",
+          "Feeding program",
+          "BNS support"
+        ],
+        "body": "Feeding programs for malnourished children, run with the help of Barangay Nutrition Scholars and tracked month after month."
+      },
+      {
+        "icon": "i-sanitation",
+        "photo": "assets/img/services/environment.webp",
+        "title": "Environmental health",
+        "tags": [
+          "Water supply",
+          "Waste disposal",
+          "Dengue prevention"
+        ],
+        "body": "Inspection of water supplies, promotion of proper waste disposal, and control of mosquito-breeding sites such as for dengue prevention."
+      },
+      {
+        "icon": "i-education",
+        "photo": "assets/img/services/education.webp",
+        "title": "Health education",
+        "tags": [
+          "Hygiene classes",
+          "Community drives",
+          "Mothers' classes"
+        ],
+        "body": "Hygiene classes, community drives and mothers' classes on nutrition, held at the health station and out in the puroks."
+      },
+      {
+        "icon": "i-records",
+        "photo": "assets/img/services/records.webp",
+        "title": "Data management",
+        "tags": [
+          "Patient records",
+          "Health statistics",
+          "RHU / MHO reports"
+        ],
+        "body": "Patient records kept, community health statistics tracked, and reports submitted to the Rural Health Unit or Municipal Health Office."
+      },
+      {
+        "icon": "i-emergency",
+        "photo": "assets/img/services/emergency.webp",
+        "title": "Emergency and disaster support",
+        "tags": [
+          "First aid",
+          "Crisis response",
+          "Emergency supplies"
+        ],
+        "body": "First aid delivered during local crises, with basic emergency supplies maintained at the Barangay Health Station."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Answers to Popular Questions",
+    "items": [
+      {
+        "q": "What are the health station's clinic hours?",
+        "a": "Monday to Friday, 8:00 AM to 5:00 PM. Walk-ins are seen during those hours and no appointment is needed. Saturday mornings are kept for prenatal check-ups and children catching up on missed vaccines."
+      },
+      {
+        "q": "Do I have to pay for consultations and medicines?",
+        "a": "No. Consultations, vaccines, family planning supplies and TB screening are free for residents of Barangay IV, and medicines released by the station cost nothing. Bring a valid ID or your barangay health card so the release can be recorded."
+      },
+      {
+        "q": "When are children immunized?",
+        "a": "Routine immunization is given every Tuesday and Thursday, 8:00 to 11:00 AM. Bring the child's immunization card — if it was lost, the midwife can retrieve the record from the station register and issue a new one."
+      },
+      {
+        "q": "Can pregnant mothers get check-ups here?",
+        "a": "Yes. The midwife holds prenatal check-ups on Saturday mornings, and barangay health workers follow up at home through the pregnancy. Bring any earlier records on the first visit so the station can continue the same chart."
+      },
+      {
+        "q": "How do I know which medicines are in stock?",
+        "a": "Open the Medicine list page on this site. It shows every medicine recorded at the station — stock level, category and status — and you can filter it by barangay or search by name before walking to the station."
+      },
+      {
+        "q": "What if my case needs a doctor or an emergency happens?",
+        "a": "Cases the station cannot handle are referred to the Rural Health Unit or the district hospital, and the midwife issues the referral slip. For emergencies call 911, or the barangay hotline at 0917 555 0101."
+      }
+    ]
+  },
+  "officials": {
+    "title": "Punong Barangay of the 25 barangays of Daet",
+    "items": [
+      {
+        "name": "Hon. Robert E. Palencia",
+        "role": "Punong Barangay",
+        "initials": "RP",
+        "duty": "Barangay Alawihao",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": "0948 891 4466"
+      },
+      {
+        "name": "Hon. Melina R. Carillo",
+        "role": "Punong Barangay",
+        "initials": "MC",
+        "duty": "Barangay Awitan",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Iluminado R. Abordo Jr.",
+        "role": "Punong Barangay",
+        "initials": "IA",
+        "duty": "Barangay Bagasbas",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Ramil E. Soriano",
+        "role": "Punong Barangay",
+        "initials": "RS",
+        "duty": "Barangay Bibirao",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Christian Glenn S. Bucalig",
+        "role": "Punong Barangay",
+        "initials": "CB",
+        "duty": "Barangay Borabod",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Crisanto A. Clacio",
+        "role": "Punong Barangay",
+        "initials": "CC",
+        "duty": "Barangay Calasgasan",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Antonio E. Sanchez",
+        "role": "Punong Barangay",
+        "initials": "AS",
+        "duty": "Barangay Camambugan",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Abner R. Bermundo",
+        "role": "Punong Barangay",
+        "initials": "AB",
+        "duty": "Barangay Cobangbang",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Romeo O. Imperial",
+        "role": "Punong Barangay",
+        "initials": "RI",
+        "duty": "Barangay Dogongan",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Reynante A. Napao",
+        "role": "Punong Barangay",
+        "initials": "RN",
+        "duty": "Barangay Gahonon",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Oliver S. Vasquez",
+        "role": "Punong Barangay",
+        "initials": "OV",
+        "duty": "Barangay Gubat",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Jason V. De Guzman",
+        "role": "Punong Barangay",
+        "initials": "JD",
+        "duty": "Barangay Lag-On",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": "0928 349 7459"
+      },
+      {
+        "name": "Hon. Eduardo C. Asiao",
+        "role": "Punong Barangay",
+        "initials": "EA",
+        "duty": "Barangay Magang",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": "0981 019 8717"
+      },
+      {
+        "name": "Hon. Michelle B. Ocan",
+        "role": "Punong Barangay",
+        "initials": "MO",
+        "duty": "Barangay Mambalite",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Anna Marie M. Quilala",
+        "role": "Punong Barangay",
+        "initials": "AQ",
+        "duty": "Barangay Mancruz",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Nicanor B. Paliza",
+        "role": "Punong Barangay",
+        "initials": "NP",
+        "duty": "Barangay Pamorangon",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Reinier S. Morena",
+        "role": "Punong Barangay",
+        "initials": "RM",
+        "duty": "Barangay I",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Prescila I. Avila",
+        "role": "Punong Barangay",
+        "initials": "PA",
+        "duty": "Barangay II",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Jose Juan C. Carranceja Jr.",
+        "role": "Punong Barangay",
+        "initials": "JC",
+        "duty": "Barangay III",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": "0908 133 8811"
+      },
+      {
+        "name": "Hon. Sonia K. Bermas",
+        "role": "Punong Barangay",
+        "initials": "SB",
+        "duty": "Barangay IV",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Agapito A. Riñon Jr.",
+        "role": "Punong Barangay",
+        "initials": "AR",
+        "duty": "Barangay V",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Arthur Z. Barrios",
+        "role": "Punong Barangay",
+        "initials": "AB",
+        "duty": "Barangay VI",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Botvinnik B. Mago",
+        "role": "Punong Barangay",
+        "initials": "BM",
+        "duty": "Barangay VII",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. William R. Villarin",
+        "role": "Punong Barangay",
+        "initials": "WV",
+        "duty": "Barangay VIII",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      },
+      {
+        "name": "Hon. Samuel L. Zaldua",
+        "role": "Punong Barangay",
+        "initials": "SZ",
+        "duty": "Barangay San Isidro",
+        "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+        "phone": ""
+      }
+    ]
+  }
+}

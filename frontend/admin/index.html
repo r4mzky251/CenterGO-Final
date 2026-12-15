@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="console" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center GO &mdash; Barangay Health Portal</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/img/logo-center-go.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css?v=fonts4">
+<script>try {
+  var saved = JSON.parse(localStorage.getItem('centergo.console.appearance') || 'null') || {};
+  var preset = saved.preset || 'console';
+  var theme = preset === 'system'
+    ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'console' : 'paper')
+    : preset;
+  var root = document.documentElement;
+  root.dataset.theme = theme;
+  root.dataset.density = saved.density === 'compact' ? 'compact' : 'comfortable';
+  if (localStorage.getItem('centergo.console.rail') === 'collapsed') {
+    root.dataset.rail = 'collapsed';
+  }
+} catch (error) {
+
+}
+</script>
+</head>
+<body data-auth="checking">
+
+<div class="gate" id="gate">
+  <div class="gate-panel">
+  <div class="gate-shell">
+    <section class="gate-story" aria-labelledby="gateHeadline">
+      <span class="gate-plus" aria-hidden="true">+</span>
+      <p class="gate-badge">Center GO &middot; Barangay Health Portal</p>
+      <h1 class="gate-headline" id="gateHeadline">We've kept <span>25 barangays</span> healthy &ndash; let's get back to care</h1>
+      <p class="gate-sub">Your shift starts here &#128640;</p>
+      <p class="gate-blurb">Center GO keeps the shelf, the bulletin and the station accounts in one place. Every account is issued by the main administrator &mdash; sign in to pick up where your barangay left off.</p>
+    </section>
+
+    <form class="gate-card" id="loginForm" novalidate>
+      <div class="lang-toggle gate-lang" role="group" aria-label="Language / Wika">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+        <button type="button" class="lang-btn" data-lang="fil" aria-pressed="false" aria-label="Filipino" title="Filipino">FIL</button>
+      </div>
+      <h2 class="gate-welcome">Welcome</h2>
+      <p class="gate-lead">A brand new day at the station. Sign in and get started on your barangay's work.</p>
+      <p class="gate-status" id="gateDb" role="status" aria-live="polite" data-state="idle">Checking the database&hellip;</p>
+
+      <div class="gate-field">
+        <label class="gate-label" for="loginUser">Username</label>
+        <input type="text" id="loginUser" name="username" placeholder="e.g. rhea.nurse" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <p class="gate-error" id="loginUserError" hidden>Please complete this required field.</p>
+      </div>
+      <div class="gate-field">
+        <label class="gate-label" for="loginPass">Password</label>
+        <div class="gate-input">
+          <input type="password" id="loginPass" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" class="gate-eye" id="togglePassword" aria-label="Show password" aria-pressed="false" title="Show password">
+            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.1 3.9"/><path d="M6.3 7.8A16.6 16.6 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/></svg>
+          </button>
+        </div>
+        <p class="gate-error" id="loginPassError" hidden>Please complete this required field.</p>
+      </div>
+      <p class="gate-status" id="loginStatus" role="status" aria-live="polite" data-state="idle" hidden></p>
+      <button type="submit" class="gate-submit" id="loginSubmit">Sign in</button>
+    </form>
+  </div>
+  </div>
+</div>
+
+<div class="window">
+
+  <aside class="rail" id="rail">
+    <a class="tile" href="/" title="Center GO">
+      <svg viewBox="0 0 439.06 478.13" aria-hidden="true">
+        <defs>
+          <linearGradient id="railBrandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7C3AED"/>
+            <stop offset="50%" stop-color="#4F46E5"/>
+            <stop offset="100%" stop-color="#06C6D9"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#railBrandGradient)" d="M171.92,192.61c0-23.45,19-42.45,42.45-42.45s42.48,19,42.48,42.45-19.03,42.45-42.48,42.45-42.45-19-42.45-42.45Z"/>
+        <path fill="url(#railBrandGradient)" d="M332.77,256.29c-.51,1.16-1.89,1.72-3.1,1.27-6-3.1-12.85-6.2-20.44-9.1-8.43-3.21-16.35-5.61-23.51-7.39-.45-.23-1.16-.68-1.44-1.47-.25-.65-.2-1.41.17-2.06,6.71-11.73,10.51-25.31,10.51-39.77,0-44.57-36.34-80.71-81.16-80.71s-81.18,36.14-81.18,80.71c0,20.21,7.44,38.65,19.76,52.8,1.01,1.16.73,2.96-.59,3.72l-40.11,24.19c-1.1.68-2.54.39-3.27-.65-15.05-21.09-23.88-46.82-23.88-74.62,0-71.29,58.13-129.11,129.84-129.11s129.87,57.82,129.87,129.11c0,18.91-4.12,36.87-11.47,53.08Z"/>
+      </svg>
+    </a>
+
+    <nav class="rail-nav" aria-label="Console sections">
+      <button type="button" class="rail-btn is-active" data-view="overview" title="Center GO Overview" aria-label="Center GO Overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 20v-6"/><path d="M13 20V9"/><path d="M18 20v-4"/></svg>
+        <span class="rail-label">Overview</span>
+      </button>
+      <button type="button" class="rail-btn" data-view="inventory" title="Medicine inventory" aria-label="Medicine inventory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+        <span class="rail-label">Inventory</span>
+      </button>
+      <button type="button" class="rail-btn" data-view="programme" title="Medical Health Care Program" aria-label="Medical Health Care Program">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8.5a5 5 0 0 1 0 7"/><path d="M18 6a9 9 0 0 1 0 12"/></svg>
+        <span class="rail-label">Programs</span>
+      </button>
+      <button type="button" class="rail-btn" data-view="accounts" data-admin-only title="Station accounts" aria-label="Station accounts" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2A3.2 3.2 0 0 1 16 11"/><path d="M17.5 14.8c2 .8 3.5 2.5 3.5 5.2"/></svg>
+        <span class="rail-label">Accounts</span>
+      </button>
+      <button type="button" class="rail-btn" data-view="archive" data-signed-in title="Archive" aria-label="Archive" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+        <span class="rail-label">Archive</span>
+      </button>
+    </nav>
+
+    <div class="rail-foot">
+      <a class="rail-btn" href="/" title="Public site" aria-label="Public site">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 3.2 2.6 14.8 0 18M12 3c-2.6 3.2-2.6 14.8 0 18"/></svg>
+        <span class="rail-label">Public site</span>
+      </a>
+      <button type="button" class="rail-btn" data-view="appearance" title="Appearance" aria-label="Appearance">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9"/><path d="M18.5 7H20"/><circle cx="15.5" cy="7" r="2"/><path d="M4 17h2.5"/><path d="M11.5 17H20"/><circle cx="9.5" cy="17" r="2"/></svg>
+        <span class="rail-label">Appearance</span>
+      </button>
+      <button type="button" class="rail-btn rail-toggle" id="railToggle" title="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15.5 9.5-2.5 2.5 2.5 2.5"/></svg>
+        <span class="rail-label">Hide names</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="content">
+
+    <header class="top">
+      <span class="platform">
+        <img class="platform-mark" src="/assets/img/logo-center-go.svg" alt="" width="22" height="24">
+        <span class="platform-text">
+          <b>Center GO</b>
+          <em>Barangay Health Portal</em>
+        </span>
+      </span>
+      <div class="top-end">
+        <div class="lang-toggle console-lang" role="group" aria-label="Language / Wika">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="fil" aria-pressed="false" aria-label="Filipino" title="Filipino">FIL</button>
+        </div>
+        <nav class="tabs" aria-label="Views">
+          <button type="button" class="tab is-active" data-view="overview">Overview</button>
+          <button type="button" class="tab" data-view="inventory">Inventory</button>
+          <button type="button" class="tab" data-view="programme">Programs</button>
+          <button type="button" class="tab" data-view="accounts" data-admin-only hidden>Accounts</button>
+          <button type="button" class="tab" data-view="archive" data-signed-in hidden>Archive</button>
+          <button type="button" class="tab" data-view="appearance">Appearance</button>
+          <a class="tab" id="medicineLink" href="/medicines/" hidden>Medicine list</a>
+          <a class="tab" href="/">Public site</a>
+        </nav>
+        <div class="who" id="who" hidden>
+          <span class="who-text"><b id="whoName">&mdash;</b><span id="whoRole">&mdash;</span></span>
+          <button type="button" class="btn ghost small" id="signOut">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="view" id="view-overview" aria-labelledby="ovTitle">
+      <div class="head">
+        <h1 id="ovTitle">Center GO Overview</h1>
+        <div class="meta">
+          <span class="chip" id="ovStation">All barangays</span>
+          <span class="chip" id="conn3" data-state="waiting">Connecting&hellip;</span>
+          <span class="figures" id="ovLine">&mdash;</span>
+          <span class="stamp" id="stamp3">&mdash;</span>
+        </div>
+      </div>
+
+      <dl class="cards" id="ovCards"></dl>
+
+      <div class="split">
+        <section class="panel">
+          <h2 class="panel-title">
+            Restock priority
+            <span class="badge" id="ovRestockBadge">0</span>
+          </h2>
+          <ol class="lines" id="ovRestock"></ol>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">
+            By category
+            <span class="badge" id="ovCategoryBadge">0</span>
+          </h2>
+          <ol class="lines" id="ovCategory"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-inventory" hidden aria-labelledby="medTitle">
+      <div class="head">
+        <h1 id="medTitle">Medicine inventory</h1>
+        <div class="meta">
+          <span class="chip" id="invStation">All barangays</span>
+          <span class="chip" id="conn" data-state="waiting">Connecting&hellip;</span>
+          <span class="figures" id="figLine">&mdash;</span>
+          <span class="stamp" id="stamp">&mdash;</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="medSearch" placeholder="Search code, name or category&hellip;" aria-label="Search the shelves" autocomplete="off">
+        <label class="station-pick">
+          <span>Station</span>
+          <select id="medStation" aria-label="Barangay station"></select>
+        </label>
+        <div class="filters" id="medFilters" role="group" aria-label="Filter the shelves">
+          <button type="button" class="pill is-active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="in">In stock</button>
+          <button type="button" class="pill" data-filter="low">Low stock</button>
+          <button type="button" class="pill" data-filter="out">Out of stock</button>
+          <button type="button" class="pill" data-filter="soon">Expiring soon</button>
+        </div>
+        <div class="bulk" id="medBulk" hidden>
+          <span class="bulk-count" id="bulkCount">0 selected</span>
+          <input type="number" id="bulkQty" min="1" step="1" value="10" aria-label="Units per selected medicine">
+          <button type="button" class="btn small" id="bulkRestock" data-needs-station="true">Restock</button>
+          <button type="button" class="btn small warn" id="bulkDispense" data-needs-station="true">Dispense</button>
+          <button type="button" class="btn small ghost" id="bulkClear">Clear</button>
+        </div>
+        <button type="button" class="btn primary" id="newMedicine">Add medicine</button>
+      </div>
+
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="check-col">
+                <input type="checkbox" id="medCheckAll" aria-label="Select every medicine shown">
+              </th>
+              <th scope="col">Code</th>
+              <th scope="col">Medicine</th>
+              <th scope="col">Category</th>
+              <th scope="col">On hand</th>
+              <th scope="col">Expiry</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="counter-col">Counter</th>
+            </tr>
+          </thead>
+          <tbody id="medBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="medEmpty" hidden>No medicine matches that view.</p>
+
+      <section class="panel moves" aria-labelledby="movesTitle">
+        <h2 class="panel-title" id="movesTitle">
+          Recent movements
+          <span class="badge" id="movesBadge">0</span>
+        </h2>
+        <ol class="lines" id="movesList"></ol>
+      </section>
+    </section>
+
+    <section class="view" id="view-programme" hidden aria-labelledby="proTitle">
+      <div class="head">
+        <h1 id="proTitle">Medical Health Care Program</h1>
+        <div class="meta">
+          <span class="chip" id="conn2" data-state="waiting">Connecting&hellip;</span>
+          <span class="figures" id="proLine">&mdash;</span>
+          <span class="stamp" id="stamp2">&mdash;</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="proSearch" placeholder="Search a title or date&hellip;" aria-label="Search the announcements" autocomplete="off">
+        <label class="station-pick">
+          <span>Station</span>
+          <select id="proStation" aria-label="Filter announcements by station">
+            <option value="all">All stations</option>
+          </select>
+        </label>
+        <div class="filters" id="proFilters" role="group" aria-label="Filter the announcements">
+          <button type="button" class="pill is-active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="featured">Featured</button>
+          <button type="button" class="pill" data-filter="standard">Standard</button>
+        </div>
+        <button type="button" class="btn primary" id="newAnnouncement">Add announcement</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Announcement</th>
+              <th scope="col">Station</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="counter-col">Update</th>
+            </tr>
+          </thead>
+          <tbody id="proBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="proEmpty" hidden>No health announcement matches that view.</p>
+    </section>
+
+    <section class="view" id="view-accounts" hidden aria-labelledby="accTitle">
+      <div class="head">
+        <h1 id="accTitle">Station accounts</h1>
+        <div class="meta">
+          <span class="chip" data-state="ok">Main administrator only</span>
+          <span class="figures" id="accLine">&mdash;</span>
+          <span class="stamp" id="accStamp">&mdash;</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="accSearch" placeholder="Search a name, username, barangay or role&hellip;" aria-label="Search the accounts" autocomplete="off">
+        <button type="button" class="btn primary" id="newAccount">Add account</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Username</th>
+              <th scope="col">Role</th>
+              <th scope="col">Barangay</th>
+              <th scope="col">Status</th>
+              <th scope="col">Created</th>
+              <th scope="col" class="counter-col">Manage</th>
+            </tr>
+          </thead>
+          <tbody id="accBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="accEmpty" hidden>No station account matches that search.</p>
+
+      <section class="panel audit-panel" aria-labelledby="auditTitle">
+        <h2 class="panel-title">Recent account changes <span class="badge" id="auditBadge">0</span></h2>
+        <p class="panel-sub">Who created, edited, disabled, reset or removed an account. The same rows are in the <code>account_audit</code> table for Workbench.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col">Who</th>
+                <th scope="col">Action</th>
+                <th scope="col">Account</th>
+                <th scope="col">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="auditEmpty" hidden>No account change has been recorded yet.</p>
+      </section>
+    </section>
+
+    <section class="view" id="view-archive" hidden aria-labelledby="arcTitle">
+      <div class="head">
+        <h1 id="arcTitle">Archive</h1>
+        <div class="meta">
+          <span class="chip" data-state="ok" id="arcScope">Main administrator only</span>
+          <span class="figures" id="arcLine">&mdash;</span>
+          <span class="stamp" id="arcStamp">&mdash;</span>
+        </div>
+      </div>
+
+      <p class="panel-sub" id="arcIntro">Deleted medicines, accounts and bulletin posts wait here instead of being erased. Restore one to put it back exactly where it left off.</p>
+
+      <section class="panel audit-panel" aria-labelledby="arcMedTitle">
+        <h2 class="panel-title">Deleted medicines <span class="badge" id="arcMedBadge">0</span></h2>
+        <p class="panel-sub">The shelf line keeps every station's count, so restoring brings the stock back with it.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Medicine</th>
+                <th scope="col">Category</th>
+                <th scope="col">Units kept</th>
+                <th scope="col">Deleted</th>
+                <th scope="col" class="counter-col">Restore</th>
+              </tr>
+            </thead>
+            <tbody id="arcMedBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="arcMedEmpty" hidden>No medicine is in the archive.</p>
+      </section>
+
+      <section class="panel audit-panel" id="arcAccPanel" data-admin-only aria-labelledby="arcAccTitle">
+        <h2 class="panel-title">Deleted accounts <span class="badge" id="arcAccBadge">0</span></h2>
+        <p class="panel-sub">Restoring an account switches it back on, so it can sign in again right away.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Username</th>
+                <th scope="col">Role</th>
+                <th scope="col">Barangay</th>
+                <th scope="col">Deleted</th>
+                <th scope="col" class="counter-col">Restore</th>
+              </tr>
+            </thead>
+            <tbody id="arcAccBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="arcAccEmpty" hidden>No account is in the archive.</p>
+      </section>
+
+      <section class="panel audit-panel" aria-labelledby="arcAnnTitle">
+        <h2 class="panel-title">Deleted announcements <span class="badge" id="arcAnnBadge">0</span></h2>
+        <p class="panel-sub">Restoring a bulletin post puts it back on the bulletin, on the same station as before.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Announcement</th>
+                <th scope="col">Station</th>
+                <th scope="col">Deleted</th>
+                <th scope="col" class="counter-col">Restore</th>
+              </tr>
+            </thead>
+            <tbody id="arcAnnBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="arcAnnEmpty" hidden>No announcement is in the archive.</p>
+      </section>
+    </section>
+
+    <section class="view" id="view-appearance" hidden aria-labelledby="apTitle">
+      <div class="head">
+        <h1 id="apTitle">Appearance</h1>
+        <div class="meta">
+          <span class="chip" data-state="ok">Saved in this browser</span>
+          <span class="figures" id="apLine">&mdash;</span>
+        </div>
+      </div>
+
+      <section class="panel ap-panel" aria-labelledby="apPresetTitle">
+        <h2 class="panel-title" id="apPresetTitle">Preset</h2>
+        <p class="panel-sub">Applied on the click. <code>System</code> follows this device's light or dark setting as it changes.</p>
+
+        <div class="preset-grid" role="radiogroup" aria-label="Console preset">
+          <label class="preset">
+            <input type="radio" name="apPreset" value="console">
+            <span class="preset-shot" data-theme="console" aria-hidden="true">
+              <span class="shot-rail"><i></i><i></i><i></i></span>
+              <span class="shot-main"><i></i><i></i><i></i></span>
+            </span>
+            <span class="preset-name">Console</span>
+            <span class="preset-note">Dark, lime accent</span>
+          </label>
+
+          <label class="preset">
+            <input type="radio" name="apPreset" value="graphite">
+            <span class="preset-shot" data-theme="graphite" aria-hidden="true">
+              <span class="shot-rail"><i></i><i></i><i></i></span>
+              <span class="shot-main"><i></i><i></i><i></i></span>
+            </span>
+            <span class="preset-name">Graphite</span>
+            <span class="preset-note">Dark, ice accent</span>
+          </label>
+
+          <label class="preset">
+            <input type="radio" name="apPreset" value="paper">
+            <span class="preset-shot" data-theme="paper" aria-hidden="true">
+              <span class="shot-rail"><i></i><i></i><i></i></span>
+              <span class="shot-main"><i></i><i></i><i></i></span>
+            </span>
+            <span class="preset-name">Paper</span>
+            <span class="preset-note">Light, forest accent</span>
+          </label>
+
+          <label class="preset">
+            <input type="radio" name="apPreset" value="sand">
+            <span class="preset-shot" data-theme="sand" aria-hidden="true">
+              <span class="shot-rail"><i></i><i></i><i></i></span>
+              <span class="shot-main"><i></i><i></i><i></i></span>
+            </span>
+            <span class="preset-name">Sand</span>
+            <span class="preset-note">Light, teal accent</span>
+          </label>
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <label class="preset">
+            <input type="radio" name="apPreset" value="system">
+            <span class="preset-shot is-split" aria-hidden="true">
+              <span class="shot-half" data-theme="console"></span>
+              <span class="shot-half" data-theme="paper"></span>
+            </span>
+            <span class="preset-name">System</span>
+            <span class="preset-note">Follows this device</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel ap-panel" aria-labelledby="apDensityTitle">
+        <h2 class="panel-title" id="apDensityTitle">Table density</h2>
+        <p class="panel-sub">How much air each row gets in the inventory and the programme.</p>
+        <div class="seg" role="radiogroup" aria-label="Table density">
+          <label><input type="radio" name="apDensity" value="comfortable"><span>Comfortable</span></label>
+          <label><input type="radio" name="apDensity" value="compact"><span>Compact</span></label>
+        </div>
+        <div class="ap-foot">
+          <button type="button" class="btn ghost small" id="apReset">Reset to default</button>
+          <p>Saved in this browser only. The public site keeps its own look.</p>
+        </div>
+      </section>
+    </section>
+
+  </div>
+</div>
+
+
+<div class="modal" id="medicineForm" hidden role="dialog" aria-modal="true" aria-labelledby="mFormTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <h2 id="mFormTitle">Add medicine</h2>
+      <button type="button" class="icon-btn" id="mClose" aria-label="Close">&times;</button>
+    </header>
+    <p class="modal-note" id="mFormNote">A new line shows up in the overview's counts and restock order as soon as it is saved.</p>
+    <div class="grid">
+      <label class="wide">Name<input type="text" id="mName" placeholder="Paracetamol 500 mg" autocomplete="off"></label>
+      <label>Category<input type="text" id="mCategory" list="categoryOptions" placeholder="Analgesic" autocomplete="off"></label>
+      <label>Form<input type="text" id="mForm" list="formOptions" placeholder="Tablet" autocomplete="off"></label>
+      <label>Unit<input type="text" id="mUnit" placeholder="tablet" autocomplete="off"></label>
+      <label><span id="mStockLabel">On hand</span><input type="number" id="mStock" min="0" step="1" value="0"></label>
+      <label>Reorder at<input type="number" id="mReorder" min="0" step="1" value="0"></label>
+      <label>Expiry<input type="date" id="mExpiry"></label>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn danger" id="mRemove" hidden>Remove from shelf</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="mCancel">Cancel</button>
+      <button type="button" class="btn primary" id="mSave">Save</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="stockForm" hidden role="dialog" aria-modal="true" aria-labelledby="sFormTitle">
+  <div class="modal-card narrow">
+    <header class="modal-head">
+      <h2 id="sFormTitle">Dispense</h2>
+      <button type="button" class="icon-btn" id="sClose" aria-label="Close">&times;</button>
+    </header>
+    <p class="modal-note" id="sFormNote">How many units left the shelf?</p>
+    <div class="grid">
+      <label class="wide">Units<input type="number" id="sQty" min="1" step="1" value="1" inputmode="numeric"></label>
+    </div>
+    <footer class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="sCancel">Cancel</button>
+      <button type="button" class="btn warn" id="sSave">Dispense</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="announceForm" hidden role="dialog" aria-modal="true" aria-labelledby="aFormTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <h2 id="aFormTitle">Update announcement</h2>
+      <button type="button" class="icon-btn" id="aClose" aria-label="Close">&times;</button>
+    </header>
+    <p class="modal-note" id="aFormNote">Saved text replaces the published item; the public bulletin picks the change up on its own.</p>
+    <div class="grid">
+      <label class="wide">Title<input type="text" id="aTitle" autocomplete="off"></label>
+      <label>Date<input type="date" id="aDate"></label>
+      <label>Station
+        <select id="aStation">
+          <option value="">All barangays (station-wide)</option>
+        </select>
+      </label>
+      <label>Metric value<input type="text" id="aMetricValue" placeholder="1,240" autocomplete="off"></label>
+      <label>Metric label<input type="text" id="aMetricLabel" placeholder="Residents served" autocomplete="off"></label>
+      <label class="wide">Excerpt<textarea id="aExcerpt" placeholder="One or two lines for the card."></textarea></label>
+      <label class="wide">Body<textarea id="aBody" placeholder="The full text."></textarea></label>
+      <label class="check wide"><input type="checkbox" id="aPinned"> Feature this item on the public bulletin</label>
+    </div>
+    <footer class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="aCancel">Cancel</button>
+      <button type="button" class="btn primary" id="aSave">Save changes</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="accountForm" hidden role="dialog" aria-modal="true" aria-labelledby="acFormTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <h2 id="acFormTitle">Add account</h2>
+      <button type="button" class="icon-btn" id="acClose" aria-label="Close">&times;</button>
+    </header>
+    <p class="modal-note" id="acFormNote">The account can sign in as soon as it is saved. Passwords are stored as hashes, never as text.</p>
+    <div class="grid">
+      <label class="wide">Full name<input type="text" id="acName" placeholder="Rhea Dela Cruz" autocomplete="off"></label>
+      <label>Username<input type="text" id="acUser" placeholder="rhea.nurse" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+      <label>Role
+        <select id="acRole">
+          <option value="staff">Barangay Staff</option>
+          <option value="admin">Main administrator</option>
+        </select>
+      </label>
+      <label class="wide">Barangay station
+        <select id="acBarangay">
+          <option value="">Not a barangay station</option>
+        </select>
+      </label>
+      <label class="wide">Password<input type="password" id="acPass" placeholder="At least 8 characters" autocomplete="new-password"></label>
+      <label class="check wide"><input type="checkbox" id="acActive" checked> This account can sign in</label>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn danger" id="acRemove" hidden>Delete account</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="acCancel">Cancel</button>
+      <button type="button" class="btn primary" id="acSave">Save account</button>
+    </footer>
+  </div>
+</div>
+
+<datalist id="categoryOptions"></datalist>
+<datalist id="formOptions"></datalist>
+
+<script src="/admin/admin-i18n.js?v=fil2"></script>
+<script src="/js/language.js?v=fil2"></script>
+<script src="/admin/admin.js?v=6"></script>
+</body>
+</html>
